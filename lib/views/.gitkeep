@@ -1,0 +1,6 @@
+// lib/views — Home, BookDetail, Reader, Bookmarks screens go here.
+// Each view file should be named after its screen, e.g.:
+//   home_view.dart
+//   book_detail_view.dart
+//   reader_view.dart
+//   bookmarks_view.dart

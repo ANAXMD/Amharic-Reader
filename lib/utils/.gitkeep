@@ -1,0 +1,6 @@
+// lib/utils — Utility helpers and constants go here.
+// Examples:
+//   app_colors.dart        — Theme colour palette
+//   app_text_styles.dart   — Typography constants (AbyssinicaSIL)
+//   app_constants.dart     — Strings, spacing, icons
+//   date_formatter.dart    — Date/time helpers
