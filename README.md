@@ -1,17 +1,20 @@
-# amharic_reader
+# Amharic Literature Reader 📚
 
-A new Flutter project.
+A high-performance Flutter mobile application designed for reading and exploring Ethiopian literature. This project focuses on high-quality Amharic typography and advanced search capabilities.
 
-## Getting Started
+## ✨ Features
+* **Smart Amharic Search**: Custom normalization utility to handle Ge'ez homophones (e.g., matching ሀ, ሐ, and ኀ).
+* **Premium Reading Experience**: Customizable themes (Light, Dark, Sepia) with smooth fade transitions.
+* **Architecture**: Built using **MVVM (Model-View-ViewModel)** for clean code and scalability.
+* **Animations**: Hero animations for seamless transitions between the library and book details.
+* **Persistence**: Bookmark and Quote system powered by `shared_preferences`.
 
-This project is a starting point for a Flutter application.
+## 🛠️ Tech Stack
+* **Language**: Dart / Flutter
+* **State Management**: Provider
+* **Typography**: Abyssinica SIL (Optimized for Ge'ez script)
+* **Local Storage**: Shared Preferences (JSON Serialization)
 
-A few resources to get you started if this is your first Flutter project:
+## 👤 Author
+**Ana Mohammed Mahmud** *University Student & Aspiring Software Engineer*
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
