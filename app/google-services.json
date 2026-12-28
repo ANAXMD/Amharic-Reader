@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "518717713428",
+    "project_id": "amharic-literature",
+    "storage_bucket": "amharic-literature.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:518717713428:android:b771371532f9ce78ad0b01",
+        "android_client_info": {
+          "package_name": "com.birhane.medihaft"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXqRVwyh_fquLdawZuSXonKN8pXdE5_Z8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

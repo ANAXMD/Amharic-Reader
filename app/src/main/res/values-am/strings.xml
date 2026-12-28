@@ -1,0 +1,75 @@
+<resources>
+    <string name="app_name">ብርሃን መዳህፍት</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="menu_home">ቤቱ</string>
+    <string name="menu_history">ታሪክ</string>
+    <string name="menu_library">መጻሕፍት</string>
+    <string name="menu_more">ተጨማሪ</string>
+
+    <!-- Top Bars / Titles -->
+    <string name="title_home">ብርሃን መጻሕፍት</string>
+    <string name="title_history">ታሪክ</string>
+    <string name="title_library">ቤተ-መጻሕፍት</string>
+    <string name="title_more">ተጨማሪ</string>
+
+    <!-- Home Screen -->
+    <string name="featured_label">ተልይቆ የቀረበ</string>
+    <string name="read_now">አሁኑኑ አንብብ</string>
+    <string name="check_it">ተመልከት</string>
+    <string name="no_books_found">ምንም መጽሐፍ አልተገኘም</string>
+    <string name="no_history">ታሪክ የለም</string>
+    <string name="no_bookmarks">ምንም የተቀመጡ መጽሐፍት የሉም</string>
+
+    <!-- Book Detail Screen -->
+    <string name="detail_pages">ገፆች</string>
+    <string name="detail_year">ዓ.ም.</string>
+    <string name="detail_category">ዘርፍ</string>
+    <string name="detail_about_author">ስለ ደራሲው</string>
+    <string name="detail_summary">ማጠቃለያ</string>
+    <string name="detail_download">ያውርዱ</string>
+    <string name="detail_share">ያጋሩ</string>
+    <string name="detail_bookmark">ምልክት</string>
+
+    <!-- History Screen -->
+    <string name="clear_history">ታሪክን አጽዳ</string>
+    <string name="stat_viewed_label">በዚህ ሳምንት የታዩ</string>
+    <string name="stat_reading_time_label">የንባብ ጊዜ</string>
+    <string name="stat_books_unit">መጻሕፍት</string>
+    <string name="stat_hours_unit">ሰዓታት</string>
+
+    <!-- Library Screen -->
+    <string name="tab_bookmarks">ልባቶች (Bookmarks)</string>
+    <string name="tab_annotations">ማስታወሻዎች (Annotations)</string>
+    <string name="recent_bookmarks">በቅርብ ጊዜ ልባቶች</string>
+    <string name="no_annotations">ምንም ማስታወሻዎች የሉም።</string>
+
+    <!-- More Screen -->
+    <string name="section_group_info">ስለ ቡድኑ</string>
+    <string name="section_group_members">የቡድን አባላት</string>
+    <string name="label_group_leader">የቡድን መሪ</string>
+    <string name="label_about_team">ስለ ቡድኑ</string>
+    <string name="section_preferences">ምርጫዎች</string>
+    <string name="section_storage">ማከማቻ</string>
+    <string name="section_info">መረጃ</string>
+    
+    <string name="label_language">ቋንቋ / Language</string>
+    <string name="label_theme">ገጽታ</string>
+    <string name="label_text_size">የፊደል መጠን</string>
+    <string name="label_downloads">የወረዱ መጻሕፍት</string>
+    <string name="label_clear_history_item">ታሪክን አጽዳ</string>
+    <string name="label_about_app">ስለ መተግበሪያው</string>
+    <string name="label_version">VERSION 1.0.0</string>
+
+    <!-- Reading Screen -->
+    <string name="reading_settings">የንባብ ቅንብሮች</string>
+    <string name="theme_light">ቀላል</string>
+    <string name="theme_sepia">ሴፒያ</string>
+    <string name="theme_dark">ጨለማ</string>
+    
+    <!-- Accessibility / Actions -->
+    <string name="action_back">ተመለስ</string>
+    <string name="action_search">ፈልግ</string>
+    <string name="action_menu">ምናሌ</string>
+    <string name="action_add">ጨምር</string>
+</resources>
