@@ -50,6 +50,7 @@ class FirebaseRepository {
 
     /**
      * Fetches all content and organizes it numerically by chapter/page number.
+     * Propagates Firestore errors so callers can handle failed downloads explicitly.
      */
     suspend fun fetchFullContent(cloudId: String?): String {
         if (cloudId == null) return ""
@@ -82,7 +83,7 @@ class FirebaseRepository {
             }
         } catch (e: Exception) {
             Log.e("FIREBASE_REPO", "Error fetching content: ${e.message}")
-            ""
+            throw e
         }
     }
 }

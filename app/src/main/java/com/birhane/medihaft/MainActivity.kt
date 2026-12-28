@@ -9,6 +9,12 @@ import com.birhane.medihaft.ui.MainViewModel
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -18,8 +24,6 @@ import com.birhane.medihaft.ui.navigation.Screen
 import com.birhane.medihaft.ui.theme.BirhanemedihaftTheme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 
 class MainActivity : AppCompatActivity() {
     
@@ -48,6 +52,16 @@ class MainActivity : AppCompatActivity() {
                 val isReadingScreen = currentRoute?.startsWith(Screen.Reading.route) == true
 
                 val selectedLocaleIndex by viewModel.selectedLocaleIndex.collectAsState()
+                val downloadError by viewModel.downloadError.collectAsState()
+                val snackbarHostState = remember { SnackbarHostState() }
+
+                LaunchedEffect(downloadError) {
+                    val message = downloadError
+                    if (message != null) {
+                        snackbarHostState.showSnackbar(message)
+                        viewModel.clearDownloadError()
+                    }
+                }
 
                 androidx.compose.animation.Crossfade(
                     targetState = selectedLocaleIndex,
@@ -55,6 +69,7 @@ class MainActivity : AppCompatActivity() {
                 ) { _ ->
                     Scaffold(
                         modifier = Modifier.fillMaxSize(),
+                        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                         bottomBar = {
                             if (!isReadingScreen) {
                                 AppBottomNavBar(navController = navController)
