@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.birhane.medihaft.data.BookDownloadHelper
 import com.birhane.medihaft.data.BooksRepository
+import com.birhane.medihaft.data.CloudCatalogSyncController
 import com.birhane.medihaft.data.db.AppDatabase
 import com.birhane.medihaft.data.db.BookmarkEntity
 import com.birhane.medihaft.data.db.HistoryEntity
@@ -46,17 +47,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
     val libraryBooks: StateFlow<List<Book>> = _libraryBooks.asStateFlow()
 
+    private val cloudCatalogSync = CloudCatalogSyncController(
+        scope = viewModelScope,
+        cloudBooksFlow = { firebaseRepository.getCloudBooks() },
+        onCloudBooks = { cloudBooks -> rebuildLibrary(cloudBooks = cloudBooks) },
+        onError = { e -> Log.e(TAG, "Cloud flow ERROR: ${e.message}", e) },
+    )
+
+    val catalogError: StateFlow<String?> = cloudCatalogSync.catalogError
+
     init {
-        // Collect cloud books
-        viewModelScope.launch {
-            firebaseRepository.getCloudBooks()
-                .catch { e ->
-                    Log.e(TAG, "Cloud flow ERROR: ${e.message}", e)
-                }
-                .collect { cloudBooks ->
-                    rebuildLibrary(cloudBooks = cloudBooks)
-                }
-        }
+        retryCloudSync()
 
         // Collect local Room books
         viewModelScope.launch {
@@ -68,6 +69,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     rebuildLibrary(localBooks = localBooks)
                 }
         }
+    }
+
+    fun retryCloudSync() {
+        cloudCatalogSync.startOrRetrySync()
+    }
+
+    fun clearCatalogError() {
+        cloudCatalogSync.clearCatalogError()
     }
 
     // Cached latest emissions so each collector can trigger a full rebuild

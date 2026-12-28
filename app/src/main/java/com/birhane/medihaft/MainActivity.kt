@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -53,13 +54,28 @@ class MainActivity : AppCompatActivity() {
 
                 val selectedLocaleIndex by viewModel.selectedLocaleIndex.collectAsState()
                 val downloadError by viewModel.downloadError.collectAsState()
+                val catalogError by viewModel.catalogError.collectAsState()
                 val snackbarHostState = remember { SnackbarHostState() }
 
                 LaunchedEffect(downloadError) {
-                    val message = downloadError
-                    if (message != null) {
-                        snackbarHostState.showSnackbar(message)
+                    val message = downloadError ?: return@LaunchedEffect
+                    snackbarHostState.showSnackbar(message)
+                    if (viewModel.downloadError.value == message) {
                         viewModel.clearDownloadError()
+                    }
+                }
+
+                LaunchedEffect(catalogError) {
+                    val message = catalogError ?: return@LaunchedEffect
+                    val result = snackbarHostState.showSnackbar(
+                        message = message,
+                        actionLabel = "Retry",
+                    )
+                    if (viewModel.catalogError.value == message) {
+                        viewModel.clearCatalogError()
+                    }
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.retryCloudSync()
                     }
                 }
 
