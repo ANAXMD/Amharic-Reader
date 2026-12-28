@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.birhane.medihaft.data.BookDownloadHelper
 import com.birhane.medihaft.data.BooksRepository
 import com.birhane.medihaft.data.db.AppDatabase
 import com.birhane.medihaft.data.db.BookmarkEntity
@@ -118,19 +119,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _libraryBooks.value = result
     }
 
+    private val _downloadError = MutableStateFlow<String?>(null)
+    val downloadError: StateFlow<String?> = _downloadError.asStateFlow()
+
+    fun clearDownloadError() {
+        _downloadError.value = null
+    }
+
     fun downloadBook(book: Book) {
         viewModelScope.launch {
-            // Pull the full text from the 'chapters' sub-collection
-            val fullContent = firebaseRepository.fetchFullContent(book.cloudId)
-
-            // If no cloud content found, fallback to the existing content field
-            val finalContent = if (fullContent.isNotEmpty()) fullContent else book.content
-
-            val downloadedBook = book.copy(
-                content = finalContent,
-                isDownloaded = true
+            val result = BookDownloadHelper.downloadBook(
+                book = book,
+                fetchCloudChapters = { cloudId -> firebaseRepository.fetchFullContent(cloudId) },
+                saveLocally = { downloadedBook -> repository.saveBookLocally(downloadedBook) },
             )
-            repository.saveBookLocally(downloadedBook)
+            result.onFailure { error ->
+                Log.e(TAG, "Download failed for '${book.title}': ${error.message}", error)
+                _downloadError.value = error.message?.takeIf { it.isNotBlank() }
+                    ?: "Failed to download \"${book.title}\". Please try again."
+            }
         }
     }
 
